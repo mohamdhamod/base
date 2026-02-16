@@ -1,0 +1,33 @@
+<?php
+
+namespace Database\Seeders;
+
+use Illuminate\Database\Seeder;
+use App\Models\Configuration;
+use App\Enums\ConfigurationsTypeEnum;
+
+class ConfigurationOptionsSeeder extends Seeder
+{
+    public function run()
+    {
+        $data = [];
+
+        // Seed the data into the database
+        foreach ($data as $item) {
+            $model = Configuration::updateOrCreate([
+                'id' => $item['id']
+            ], [
+                'score' => $item['score'],
+                'key' => $item['key'],
+                'active' => 1,
+                'code' => $item['code'],
+            ]);
+
+            foreach ($item['name'] as $locale => $translation) {
+                $model->translateOrNew($locale)->name = $translation;
+            }
+
+            $model->save();
+        }
+    }
+}
